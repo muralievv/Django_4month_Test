@@ -1,0 +1,34 @@
+{% extends "home.html" %}
+
+{% block content %}
+<form method="GET" action="">
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-secondary">Search</button>
+</form>
+
+<hr>
+
+<div class="container">
+    {% for product in product %} <div class="card" style="width: 18rem; display: inline-block; margin: 10px; vertical-align: top; border: 1px solid #ddd;">
+        <div class="card-body">
+            <h5 class="card-title"><strong>{{ product.name }}</strong></h5>
+            <p class="card-text">{{ product.description|truncatechars:50 }}</p>
+            <p class="card-text"><strong>Цена:</strong> {{ product.price }} руб.</p>
+            
+            <a href="{% url 'product_detail' product.id %}" class="btn btn-primary">Купить</a>
+
+            {% if product.user == request.user %}
+                <hr>
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'product_update' product.id %}" class="btn btn-warning btn-sm">Редактировать</a>
+                    <a href="{% url 'product_delete' product.id %}" class="btn btn-danger btn-sm">Удалить</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+        <p>Товары не найдены.</p>
+    {% endfor %}
+</div>
+
+{% endblock content %}

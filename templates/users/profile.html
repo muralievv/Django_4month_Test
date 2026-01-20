@@ -1,0 +1,36 @@
+ {extends "base.html" %}
+
+{% block content %}
+<div class="card" style="width: 35rem;">
+    {% if user.profile.photo %}
+    <img src="{{user.profile.photo.url}}" class="card-img-top" alt="...">
+    {% else %}
+    <img src="/static/null_image2.png" class="card-img-top" alt="...">
+    {% endif %}
+    <h1>Name: {{user.username}}</h1>
+    <h1>Email: {{user.email}}</h1>
+    <h1>Age: {{user.profile.age}}</h1>
+</div>
+<p></p>
+<p></p>
+<h1>продукты профиля:</h1>
+<p></p>
+<p></p>
+{% for product in products %}
+<div class="card" style="width: 18rem;">
+    {% if product.photo %}
+    <img src="{{product.photo.url}}" class="card-img-top" alt="...">
+    {% else %}
+    <img src="/static/null_image2.png" class="card-img-top" alt="...">
+    {% endif %}
+    <div class="card-body">
+        <h5 class="card-title">name: {{product.name}}</h5>
+        <h6 class="card-title">description: {{product.description}}</h6>
+        <p class="card-text">price: {{product.price}}</p>
+        <p>views: {{product.views}}</p>
+        <a href="/products/{{product.id}}/update/" class="btn btn-primary">Изменить</a>
+    </div>
+</div>
+{% endfor %}
+
+{% endblock content %}
